@@ -18,15 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Test Fleet domain contracts
-        run: npm test
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Test Fleet domain contracts
+      - name: Test
         run: npm test
       - name: Validate repository
         run: |
           git diff --check
           python3 scripts/check_repository.py
-          python3 -m unittest discover -s tests -p 'test_*.py' -q

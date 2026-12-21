@@ -35,10 +35,11 @@ ADR numbers are assigned only on the integration branch/PR and are never reused 
 - `ADR-0015-worker-generated-asymmetric-identity.md`
 - `ADR-0016-versioned-idempotent-worker-protocol.md`
 - `ADR-0017-worker-state-dimensions.md`
-- `ADR-0018-persistent-operational-state-before-multi-worker-leases.md`
+- `ADR-0018-persistent-operational-state-before-multi-worker-leases.md` — 0.1.0 sequencing superseded by ADR-0022
 - `ADR-0019-decentralized-enrollment-and-worker-egress-policy.md`
 - `ADR-0020-public-development-visibility.md`
 
 Do not maintain a second full-text decision register.
 
 - `ADR-0021-separate-work-selection-attempt-lease-result.md`
+- `ADR-0022-restart-as-read-only-board-app.md`

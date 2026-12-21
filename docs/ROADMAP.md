@@ -4,7 +4,33 @@ This roadmap contains CIC Station product/release outcomes only. The cross-produ
 
 CIC Station versions independently using Semantic Versioning. Pre-1.0 development uses `0.x.y`; the first release satisfying accepted 1.0 criteria becomes `1.0.0`.
 
-## 0.1.0 — Product, domain-model, and persistence foundation
+## 0.1.0 — Read-only board (ADR-0022)
+
+- roster loader: agents, ships, leads and active sites from a roster file;
+- read-only GitHub client (App installation token or read token) that cannot write;
+- board model: agent activity, claims, queue depth per ship, pull requests waiting for review or merge, ownerless pull requests and flags;
+- collector that reads every active site into one snapshot and flags sites it cannot read;
+- one service with an HTML page, `board.json` and a health check, refreshed on a timer.
+
+## 0.2.0 — Claim timer
+
+- warn on idle claims and return them to `ready` from the app, replacing the script's timer;
+- claims modelled with the leases in [WORK_MODEL.md](WORK_MODEL.md);
+- the app's first GitHub writes, rate-limited and logged.
+
+## 0.3.0 — Merge gate
+
+- merge a pull request when the reviewed head, a clean review and required checks line up, replacing the merge script.
+
+## 0.4.0 — Review requests
+
+- request automated reviews from the app, replacing the review-request script.
+
+## Later: managed workers (previous plan)
+
+The managed-worker plan below was the 0.1.0 to 0.7.0 roadmap before ADR-0022. It stays the direction for Vincent integration and is renumbered when it is scheduled.
+
+### Product, domain-model, and persistence foundation
 
 - canonical product, requirements, ADR, architecture, status, and release documentation;
 - worker/enrollment/authorization/inventory/work-item/assignment/attempt/lease/result/audit domain models;
@@ -19,7 +45,7 @@ CIC Station versions independently using Semantic Versioning. Pre-1.0 developmen
 - AI-provider identity-profile model;
 - protected-secret boundary definition.
 
-## 0.2.0 — First managed-worker proof through persistent operational authority
+### First managed-worker proof through persistent operational authority
 
 - explicit Vincent enrollment and approval by an authenticated authorized operator;
 - approval bound to the exact worker public identity with proof-of-possession on subsequent connections;
@@ -34,7 +60,7 @@ CIC Station versions independently using Semantic Versioning. Pre-1.0 developmen
 - human approval gate round-trip with attributable operator audit;
 - AI-provider intended/effective identity mismatch reporting.
 
-## 0.3.0 — Leases and multi-worker coordination
+### Leases and multi-worker coordination
 
 - time-bounded assignment/attempt leases backed by persistent CIC Station operational state;
 - heartbeat/liveness with grace states distinct from scheduling and execution state;
@@ -45,7 +71,7 @@ CIC Station versions independently using Semantic Versioning. Pre-1.0 developmen
 - worker retirement/replacement;
 - coordinator restart/reconciliation semantics.
 
-## 0.4.0 — Service/database operational hardening
+### Service/database operational hardening
 
 - hardened self-hostable application service and authenticated authorized API;
 - production-shaped database migrations/schema lifecycle;
@@ -54,7 +80,7 @@ CIC Station versions independently using Semantic Versioning. Pre-1.0 developmen
 - deployment hardening across supported Linux server/VM/VPS/container environments;
 - protected secret-delivery integration only if unattended credential use is actually required.
 
-## 0.5.0 — Web UI and packaging
+### Web UI and packaging
 
 - responsive browser UI suitable for phone/desktop use;
 - operator login/session/revocation workflows;
@@ -63,7 +89,7 @@ CIC Station versions independently using Semantic Versioning. Pre-1.0 developmen
 - straightforward self-hosted deployment on supported Linux server/VM/VPS/container environments with documented TLS termination/trust boundaries;
 - documented backup/recovery and upgrade procedures, including operator-authentication and worker-credential recovery/replacement semantics.
 
-## 0.6.0 — Formal release ecosystem
+### Formal release ecosystem
 
 - complete Git-history and release-content audit for privacy, secrets, infrastructure, and production configuration;
 - formal release of the existing public application source under AGPLv3;
@@ -73,7 +99,7 @@ CIC Station versions independently using Semantic Versioning. Pre-1.0 developmen
 - dependency/license/security review;
 - no Logrus Box operational data, secrets, or private production configuration in release contents.
 
-## 0.7.0 and later — Multi-project and multi-agent maturity
+### Multi-project and multi-agent maturity
 
 - multiple active projects with independent scopes/policies;
 - multiple repositories per project where required;
