@@ -13,14 +13,13 @@ Before changing this repository, read:
 7. `docs/STATUS.md`
 8. `docs/decisions/README.md`
 9. relevant active GitHub issues and pull requests
-10. `logrusbox/fleet` when the task has cross-component implications
 
 Check current remote state in both `logrusbox/cic-station` and `logrusbox/vincent` before assuming a branch is current. Git is the durable authority; chat history is not.
 
 ## Authority and safety
 
 - The owner controls product direction, security, production access, destructive operations, enrollment policy, and major architecture.
-- Durable consequential CIC Station decisions belong in CIC Station ADRs. Fleet-level decisions that genuinely span CIC Station and Vincent belong in `logrusbox/fleet`.
+- Durable consequential CIC Station decisions belong in CIC Station ADRs. Decisions that span CIC Station and Vincent go in the repository that owns most of the work, linked from the other (`logrusbox/fleet` is retired).
 - Never commit raw secrets, passwords, tokens, private keys, authentication caches, reusable enrollment credentials, or production data.
 - CIC Station must not become a general-purpose remote shell.
 - Vincent workers are independently identifiable, revocable, and least-privileged.
@@ -28,7 +27,7 @@ Check current remote state in both `logrusbox/cic-station` and `logrusbox/vincen
 
 ## Repository boundary
 
-`logrusbox/cic-station` owns the reusable CIC Station web application, API, database schema/migrations, tests, packaging, component documentation, component-specific issues, and component roadmap. Generic Vincent worker implementation belongs in `logrusbox/vincent`. Fleet-wide roadmap, cross-component integration issues, and Fleet governance belong in `logrusbox/fleet`.
+`logrusbox/cic-station` owns the reusable CIC Station web application, API, database schema/migrations, tests, packaging, component documentation, component-specific issues, and component roadmap. Generic Vincent worker implementation belongs in `logrusbox/vincent`. Cross-component issues go in the repository that owns most of the work (`logrusbox/fleet` is retired).
 
 Operational fleet data belongs in the deployed CIC Station database, protected backups, deployment configuration, and secret systems—not Git. The repository is public during pre-release development, so public-safe source, examples, tests, configuration, and documentation practices apply continuously. Public visibility does not remove the formal release audit or make operational data, credentials, private keys, authentication state, or production configuration appropriate for Git.
 
@@ -51,5 +50,5 @@ Operational fleet data belongs in the deployed CIC Station database, protected b
 - `docs/decisions/ADR-*.md` record consequential CIC Station decisions.
 - `docs/ROADMAP.md` owns CIC Station component/release outcomes only.
 - `docs/STATUS.md` records current CIC Station implementation/test state.
-- `docs/PROGRAM_ROADMAP.md` is a migration pointer; the canonical Fleet roadmap lives in `logrusbox/fleet`.
-- CIC Station-specific GitHub issues are the local backlog; cross-component issues belong in `logrusbox/fleet`.
+- `docs/PROGRAM_ROADMAP.md` is a pointer; `logrusbox/fleet` is retired.
+- CIC Station-specific GitHub issues are the local backlog; cross-component issues go in the repository that owns most of the work, linked from the other.
