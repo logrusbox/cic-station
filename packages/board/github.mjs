@@ -48,21 +48,21 @@ export function createGitHub({auth, fetch = globalThis.fetch, api = 'https://api
   async function send(method, url, token, body) {
     let last;
     for (let attempt = 0; attempt <= retries; attempt++) {
-      let res;
+      let res, text;
       try {
         res = await fetch(url, {method, headers: {...headers(token), ...(body ? {'Content-Type': 'application/json'} : {})},
           body: body ? JSON.stringify(body) : undefined});
+        if (res.status >= 500 && attempt < retries) { await sleep(retryDelayMs); continue; }
+        text = await res.text(); // a connection can drop mid-body: retried like a failed connect
       } catch (e) {
         last = new GitHubError(`${method} ${scrub(url)}: ${e?.name || 'Error'} ${scrub(e?.message || '')}`.trim(), 0);
         if (attempt < retries) { await sleep(retryDelayMs); continue; }
         throw last;
       }
-      if (res.status >= 500 && attempt < retries) { await sleep(retryDelayMs); continue; }
-      const text = await res.text();
       if (res.status < 200 || res.status >= 300) {
         let msg = text;
         try { msg = JSON.parse(text).message ?? text; } catch {}
-        throw new GitHubError(`${method} ${scrub(url)} -> ${res.status} ${scrub(String(msg).slice(0, 200))}`, res.status);
+        throw new GitHubError(`${method} ${scrub(url)} -> ${res.status} ${scrub(String(msg)).slice(0, 200)}`, res.status);
       }
       return text.trim() ? JSON.parse(text) : null;
     }
