@@ -1,0 +1,15 @@
+{
+  "_note": "Example roster with made-up names. Agents are lower case; each has an agent:<name> label in its repos.",
+  "ships": [
+    {"name": "Web", "label": "ship:web", "lead": "orion", "builders": ["lyra", "vega"]},
+    {"name": "Api", "lead": "draco", "builders": ["altair"]},
+    {"name": "Ops", "lead": "sirius", "builders": []}
+  ],
+  "reviewers": ["rigel"],
+  "released": ["mira"],
+  "coordinators": ["primary"],
+  "contracts": [
+    {"name": "acme", "status": "active", "sites": ["acme/acme-web", "acme/acme-api", "acme/ops"]},
+    {"name": "later", "status": "opening", "sites": ["other/thing"]}
+  ]
+}
