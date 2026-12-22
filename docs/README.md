@@ -32,3 +32,4 @@ This directory contains the canonical CIC Station component documentation.
 - Documentation and source change through the same pull-request/CI workflow.
 
 - [Work and execution domain](WORK_MODEL.md) — canonical work/attempt/lease/result semantics and upstream mapping.
+- [Running the board](RUNNING.md): configuration and local run.
