@@ -70,13 +70,14 @@ export function loadRoster(roster) {
 
 /** `owner/repo` of every contract whose status is `active`, in roster order, without duplicates. */
 export function activeSites(roster) {
-  const out = [];
+  const out = [], seen = new Set();
   list(roster.contracts, 'contracts').forEach((c, i) => {
     if (!c || typeof c !== 'object') throw new RosterError(`contracts[${i}] must be an object`);
     if (lower(c.status ?? '') !== 'active') return;
     for (const s of list(c.sites, `contracts[${i}].sites`)) {
       const site = String(s).trim().replace(/^\/+|\/+$/g, '');
-      if (SITE.test(site) && !out.includes(site)) out.push(site);
+      // GitHub names are case-insensitive: keep the first spelling of each repo
+      if (SITE.test(site) && !seen.has(site.toLowerCase())) { seen.add(site.toLowerCase()); out.push(site); }
     }
   });
   return out;

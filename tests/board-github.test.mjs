@@ -118,3 +118,22 @@ test('an installation token never leaks into errors', async () => {
 test('needs a token or an app', () => {
   assert.throws(() => createGitHub({}), /auth needs a token or an app/);
 });
+
+test('a connection dropped while reading the body is retried and normalized', async () => {
+  let n = 0;
+  const f = fake(() => (++n < 2
+    ? {status: 200, text: async () => { throw new TypeError('terminated'); }}
+    : res(200, [1])));
+  assert.deepEqual(await createGitHub(opts({auth: {token: TOKEN}, fetch: f.fetch})).get('/x'), [1]);
+  assert.equal(f.calls.length, 2);
+  const dead = fake(() => ({status: 200, text: async () => { throw new TypeError(`terminated ${TOKEN}`); }}));
+  await assert.rejects(createGitHub(opts({auth: {token: TOKEN}, fetch: dead.fetch})).get('/x'),
+    e => e instanceof GitHubError && /terminated/.test(e.message) && !e.message.includes(TOKEN));
+  assert.equal(dead.calls.length, 3);
+});
+
+test('a token across the 200-character cut is redacted before truncation', async () => {
+  const f = fake(() => res(422, {message: 'x'.repeat(190) + TOKEN}));
+  await assert.rejects(createGitHub(opts({auth: {token: TOKEN}, fetch: f.fetch})).get('/x'),
+    e => !e.message.includes('test-token') && e.message.endsWith('[token]'));
+});
