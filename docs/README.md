@@ -2,7 +2,7 @@
 
 This directory contains the canonical CIC Station component documentation.
 
-The Fleet roadmap, Fleet status, cross-component integration issues, and Fleet-level ADRs are owned by [`logrusbox/fleet`](https://github.com/logrusbox/fleet).
+`logrusbox/fleet` is retired (2026-12-21). CIC Station plans its work in this repository's issues and ADRs.
 
 ## Canonical documents
 
@@ -25,12 +25,10 @@ The Fleet roadmap, Fleet status, cross-component integration issues, and Fleet-l
 ## Lifecycle rules
 
 - Do not recreate permanent handoff, Project Start, or planned-feature backlog documents.
-- Consequential CIC Station decisions become CIC Station ADRs; genuinely cross-component Fleet decisions belong in `logrusbox/fleet`.
+- Consequential CIC Station decisions become CIC Station ADRs; cross-component decisions go in the repository that owns most of the work, linked from the other.
 - Requirements retain their IDs permanently; superseded requirements keep their identifiers and status.
 - Completed migration/project-reset material belongs in Git history, not the active documentation tree.
 - Large raw logs, screenshots, generated builds, and CI bundles belong in Actions/release artifacts rather than ordinary Git history.
 - Documentation and source change through the same pull-request/CI workflow.
 
 - [Work and execution domain](WORK_MODEL.md) — canonical work/attempt/lease/result semantics and upstream mapping.
-
-- [Paperclip foundation](FOUNDATION.md) — exact source pin and reproducible preparation.

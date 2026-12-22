@@ -1,5 +1,9 @@
 # CIC Station Product Definition
 
+## Current scope (0.1, ADR-0022)
+
+CIC Station 0.1 is a read-only board: one service that reads a roster file and GitHub and serves one page and `board.json` showing agents, claims, queue depth per ship, pull requests waiting for review or merge, and flags. It writes nothing. Each later version moves one coordination job (claim timer, merge gate, review requests) from a hand-run script into the app. The rest of this document is the long-term direction for managed workers.
+
 ## Product
 
 CIC Station is the control plane for fleets of Vincent workers.

@@ -8,7 +8,7 @@ A fresh Vincent worker does not require CIC Station. CIC Station authority begin
 
 ## Application foundation
 
-Fleet ADR-0002 selects an upstream-friendly Paperclip fork as the initial application foundation. Fleet ADR-0003 requires replaceable domain contracts and a modular monolith by default. CIC Station integrates Fleet work/attempt/lease/result authority through explicit adapters; it must not silently replace the accepted foundation with a separate greenfield service.
+ADR-0022 replaces the Paperclip fork plan. CIC Station is a small Node 22 service with no runtime dependencies, built in increments: 0.1 is a read-only board that reads a roster file and GitHub through a read-only client and serves one page and `board.json`. Fleet ADR-0003's replaceable domain contracts and modular monolith still apply.
 
 See [Work and execution domain](WORK_MODEL.md) and ADR-0021 for the canonical object relationships, reducer tests, transaction requirements and exact upstream mapping.
 

@@ -33,11 +33,13 @@ The reducer accepts `authenticatedWorkerId` and `leaseIsCurrent` only as **trust
 
 ## Persistence integration
 
-Use immutable selection/attempt/result rows with foreign keys and a locked/versioned work row. Acceptance, attempt terminal transition, current-attempt removal, work completion and audit append form one transaction. Preserve rejected-result evidence with retention/access policy. Never store secrets in result summaries or artifact URLs. Production tables and migrations must follow the Paperclip foundation adapter; this package does not introduce a second operational datastore.
+Use immutable selection/attempt/result rows with foreign keys and a locked/versioned work row. Acceptance, attempt terminal transition, current-attempt removal, work completion and audit append form one transaction. Preserve rejected-result evidence with retention/access policy. Never store secrets in result summaries or artifact URLs. Production tables and migrations are designed when leases move into the app (ADR-0022).
 
 Lease clock authority, skew, restart reconciliation, renewable deadlines and disconnection behavior remain CIC Station #18. This contract deliberately contains no clock-based lease allocator. A production service cannot use `true` as a placeholder for lease validation.
 
-## Paperclip foundation mapping
+## Paperclip foundation mapping (historical)
+
+ADR-0022 drops the Paperclip fork and removes the source pin. This mapping is kept as reference only.
 
 Inspected upstream `paperclipai/paperclip` commit `bd203093235b28631760a76b602b35028322e06f` on 2026-09-25. The root LICENSE at that commit is MIT, copyright 2025 Paperclip AI. No upstream source is copied in this change; this is a mapping based on inspected schemas. Importing code later requires preservation of notices and exact provenance under Fleet ADR-0002.
 
