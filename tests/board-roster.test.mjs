@@ -46,6 +46,11 @@ test('active sites: active contracts only, trimmed, valid shapes, no duplicates'
   assert.deepEqual(sites, ['a/x', 'a/y', 'b/x']);
 });
 
+test('active sites are deduplicated case-insensitively, keeping the first spelling', () => {
+  assert.deepEqual(activeSites({contracts: [{status: 'active', sites: ['Acme/Web', 'acme/web', 'ACME/WEB', 'acme/api']}]}),
+    ['Acme/Web', 'acme/api']);
+});
+
 test('short names drop the org prefix and fall back to owner/repo when ambiguous', () => {
   const m = shortNames(['acme/acme-web', 'acme/ops', 'other/ops', 'acme/acme-']);
   assert.equal(m.get('acme/acme-web'), 'web');
