@@ -19,7 +19,7 @@ CIC Station restarted on 2026-12-21 as a small read-only board app ([ADR-0022](d
 | Item | Issue | State |
 |---|---|---|
 | Restart docs, ADR-0022, drop the Paperclip pin | Q1 | done |
-| Roster loader | Q2 | in review |
+| Roster loader | Q2 | done |
 | Read-only GitHub client | Q3 | done |
 | Board model | Q4 | in review |
 | Collector | Q5 | queued |
