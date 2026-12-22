@@ -153,7 +153,7 @@ export function buildBoard(roster, snapshot, {now, short = s => s, ...options} =
   const queues = [...roster.labelOf.keys()].sort().map(ship => {
     const label = roster.labelOf.get(ship);
     const crew = [...roster.shipOf].filter(([, s]) => s === ship).length;
-    const e = q.get(label) ?? {ready: 0, proposed: []};
+    const e = q.get(label.toLowerCase()) ?? {ready: 0, proposed: []}; // issue labels are compared lower-case
     const needed = o.queuePerAgent * Math.max(crew, 1);
     const owner = cap(roster.leadOf.get(ship) ?? 'nobody');
     if (e.ready < needed) flags.push(`Queue low: ${ship} has ${e.ready} \`ready\` (\`${label}\`), needs ${needed} for one day; ${owner} fills it.`);

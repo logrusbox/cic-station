@@ -157,3 +157,12 @@ test('snapshot problems become flags', () => {
   const b = board({}, {problems: ['other/repo could not be read (403).']});
   assert.ok(b.flags.includes('other/repo could not be read (403).'));
 });
+
+test('a mixed-case ship label in the roster still matches its issues', () => {
+  const r = {...roster, labelOf: new Map([['Web', 'ship:Web'], ['Api', 'ship:api']])};
+  const b = buildBoard(r, {repos: {[REPO]: {issues: [issue(1, ['ready', 'ship:web']), issue(2, ['proposed', 'Ship:Web'])]}}}, {now: NOW});
+  const web = b.queues.find(q => q.ship === 'Web');
+  assert.equal(web.label, 'ship:Web');
+  assert.equal(web.ready, 1);
+  assert.equal(web.proposed, 1);
+});
