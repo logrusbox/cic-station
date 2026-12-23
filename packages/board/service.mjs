@@ -150,7 +150,10 @@ export function createServer(service) {
       res.setHeader('Allow', 'GET, HEAD');
       return send(405, 'text/plain; charset=utf-8', 'read-only\n');
     }
-    const path = new URL(req.url, 'http://x').pathname;
+    let path;
+    try { path = new URL(req.url, 'http://x').pathname; } catch {
+      return send(400, 'text/plain; charset=utf-8', 'bad request\n');
+    }
     const st = service.state();
     if (path === '/') return send(200, 'text/html; charset=utf-8', renderPage(st));
     if (path === '/board.json') return send(200, 'application/json', JSON.stringify(st, null, 1) + '\n');

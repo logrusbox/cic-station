@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp, writeFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {connect} from 'node:net';
 import {loadConfig, parseInstallations, createBoardService, createServer, renderPage, startFromConfig} from '../packages/board/service.mjs';
 
 const roster = {ships: [{name: 'Web', lead: 'orion', builders: ['lyra']}], contracts: [{status: 'active', sites: ['acme/acme-web']}]};
@@ -114,6 +115,21 @@ test('HTTP: page, board.json, healthz, 404, and no writes', async () => {
       assert.equal(r.status, 405);
       assert.equal(r.headers.get('allow'), 'GET, HEAD');
     }
+  } finally { server.close(); }
+});
+
+test('HTTP: a malformed request target is a 400, and the server keeps serving', async () => {
+  const svc = {state: () => ({board: null, builtAt: null, ageMinutes: null, lastError: null, lastErrorAt: null, healthy: true})};
+  const server = createServer(svc);
+  const base = await listen(server);
+  try {
+    const raw = await new Promise((resolve, reject) => {
+      const sock = connect(server.address().port, '127.0.0.1', () => sock.write('GET //[ HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n'));
+      let data = '';
+      sock.on('data', d => { data += d; }).on('end', () => resolve(data)).on('error', reject);
+    });
+    assert.match(raw, /^HTTP\/1\.1 400 /);
+    assert.equal((await fetch(base + '/healthz')).status, 200);
   } finally { server.close(); }
 });
 
