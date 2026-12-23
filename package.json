@@ -1,7 +1,12 @@
 {
-  "name": "@fleet/cic-station-contracts",
+  "name": "@fleet/cic-station",
   "private": true,
   "type": "module",
-  "scripts": {"test": "node --test tests/*.test.mjs"},
-  "engines": {"node": ">=22"}
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "board": "node packages/board/main.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

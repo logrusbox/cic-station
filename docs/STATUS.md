@@ -22,8 +22,8 @@ CIC Station restarted on 2026-12-21 as a small read-only board app ([ADR-0022](d
 | Roster loader | Q2 | done |
 | Read-only GitHub client | Q3 | done |
 | Board model | Q4 | done |
-| Collector | Q5 | in review |
-| Board service and run docs | Q6 | queued |
+| Collector | Q5 | done |
+| Board service and run docs | Q6 | in review |
 
 ## Gates
 
